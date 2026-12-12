@@ -671,7 +671,8 @@ main{
 .project-info h3,
 .category-card h2,
 .about-card h2,
-.contact-card h2{
+.contact-card h2,
+.business-details .section-heading h2{
     font-weight:900;
     text-transform:uppercase;
     letter-spacing:-0.06em;
@@ -922,7 +923,8 @@ main{
 }
 
 .about-card h2,
-.contact-card h2{
+.contact-card h2,
+.business-details .section-heading h2{
     font-size:clamp(2.5rem, 4vw, 4.5rem);
     line-height:0.9;
     margin-bottom:1.5rem;
@@ -2058,7 +2060,7 @@ body[data-page="home"] .featured-projects .project-card > img[src="images/ant-ki
     .hero {gap:1.5rem;padding-block:2rem;}
     .btn-primary,.btn-secondary {padding-inline:1rem;text-align:center;}
     .hero-buttons>a {flex:1 1 8rem;}
-    .about-card h2,.contact-card h2,.category-card h2 {font-size:1.5rem;line-height:1.2;overflow-wrap:anywhere;}
+    .about-card h2,.contact-card h2,.category-card h2,.business-details .section-heading h2 {font-size:1.5rem;line-height:1.2;overflow-wrap:anywhere;}
     .section-kicker,#section-kicker,.hero-kicker,.service-number {font-size:.8125rem;}
     .services-grid .service-card,.project-info {padding:1.25rem;}
     .project-info .project-status,.placeholder-label,.placeholder-category {font-size:.75rem;}
@@ -2216,3 +2218,42 @@ body[data-page="home"] .featured-projects .project-card > img[src="images/ant-ki
     0%,100% {transform:scale(1);}
     50% {transform:scale(1.035);}
 }
+
+/* Reserve space for the fixed desktop navbar above the opening hero. */
+@media (min-width:1025px) {
+    body > section.hero:first-of-type:has(.hero-content) {
+        padding-top:calc(62px + 6rem);
+    }
+}
+
+/* Business information shares the contact page's editorial panels. */
+footer {flex-wrap:wrap;column-gap:2rem;row-gap:.6rem;}
+footer .footer-business-link {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.25em;transition:color .2s;}
+footer .footer-business-link:hover,footer .footer-business-link:focus-visible {color:var(--orange);}
+footer .footer-business-link:focus-visible {outline:2px solid var(--orange);outline-offset:3px;}
+.business-details {scroll-margin-top:12rem;}
+.business-details:focus {outline:none;}
+.business-details .section-heading h2 {max-width:none;overflow-wrap:normal;}
+.business-details-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:0;}
+.business-details-grid>div {min-width:0;padding:1.6rem;border:1px solid var(--line);background:var(--panel-soft);}
+.business-details-grid dt {font-size:1.1rem;line-height:1.5;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.8rem;}
+.business-details-grid dd {margin:0;font:1.5rem/1.6 var(--font-body);color:var(--muted);overflow-wrap:anywhere;}
+.business-details-grid a {display:inline-flex;align-items:center;min-height:44px;color:var(--text);}
+.business-details-grid a:hover {color:var(--orange);}
+.business-placeholder {font-style:italic;}
+@media(max-width:600px) {
+    .business-details-grid {grid-template-columns:minmax(0,1fr);}
+    .business-details {scroll-margin-top:2rem;}
+    footer {column-gap:1.2rem;}
+}
+
+/* Contact social links span the complete contact grid. */
+.contact-grid > .contact-social-card {grid-column:1 / -1;}
+
+/* Social items use the same columns, spacing and typography as business details. */
+.contact-social-card .contact-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;}
+.contact-social-card .contact-list li {min-width:0;padding:1.6rem;border:1px solid var(--line);background:var(--panel-soft);}
+.contact-social-card .contact-list li>span {font-size:1.1rem;line-height:1.5;font-weight:800;letter-spacing:.06em;margin-bottom:.8rem;}
+.contact-social-card .contact-list a {display:inline-flex;align-items:center;min-height:44px;font:1.5rem/1.6 var(--font-body);color:var(--text);overflow-wrap:anywhere;}
+.contact-social-card .contact-list a:hover {color:var(--orange);}
+@media(max-width:600px) {.contact-social-card .contact-list {grid-template-columns:minmax(0,1fr);}}
